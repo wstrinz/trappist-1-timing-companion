@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite the software version and the accompanying article separately."
+type: software
+title: "Verified timing bounds for a TRAPPIST-1 relative periodic orbit — replay companion"
+authors:
+  - family-names: Strinz
+    given-names: Will
+    orcid: "https://orcid.org/0009-0007-7682-8284"
+version: "1.0.0"
+license: MIT

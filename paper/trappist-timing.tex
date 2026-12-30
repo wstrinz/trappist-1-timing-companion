@@ -1,0 +1,851 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,array,color,fancyhdr}
+\newcommand{\toprule}{\noalign{\hrule height .8pt\vskip 3pt}}
+\newcommand{\midrule}{\noalign{\vskip 2pt\hrule height .5pt\vskip 3pt}}
+\newcommand{\bottomrule}{\noalign{\vskip 2pt\hrule height .8pt}}
+\definecolor{ink}{rgb}{.075,.263,.341}
+\definecolor{teal}{rgb}{0,.392,.384}
+\pdfinfo{/Author (Will Strinz) /Title (Nine transit dates constrain a TRAPPIST-1 relative periodic orbit)}
+\makeatletter
+\edef\hashmark{\expandafter\@gobble\string\#}
+\makeatother
+\newcommand{\href}[2]{\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /Type /Action /S /URI /URI (#1) >>}{\color{teal}#2}\pdfendlink}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}CELESTIAL MECHANICS \quad / \quad TRANSIT TIMING}\rhead{\small v1.0.0}
+\rfoot{\small\thepage}\lfoot{\small Will Strinz \quad / \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\newcommand{\hd}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\newcommand{\ee}[1]{\cdot 10^{#1}}
+\newcommand{\byline}{\par\smallskip\textbf{Will Strinz}\quad
+\href{https://orcid.org/0009-0007-7682-8284}{\small ORCID 0009-0007-7682-8284}\par\medskip}
+\newcommand{\topic}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\begin{document}
+
+{\fontsize{24.88}{26}\selectfont\bfseries\color{ink} Nine transit dates constrain a\\TRAPPIST-1 relative periodic orbit\par}
+\byline
+\topic{Abstract.}
+Can a specified repeating resonant chain reproduce historical transit dates?
+We study a family of conservative first post-Newtonian orbits and a small
+spatial neighborhood of each member. Seven Spitzer and two JWST dates
+force an error exceeding 67 minutes at the printed dates and with
+one quoted half-width of freedom per date. Even at three half-widths
+the bound exceeds 66 minutes. Both orientations, every positive clock
+rate and arbitrary revolution assignments are allowed. A distinct, non-repeating
+arc can fit 159 dates closely. If it retains that earlier compatibility,
+two other historical JWST dates force an error above five minutes.
+Both conclusions are conditional on named continuous integration bounds.
+They concern two specified regions of state space.
+\hd{1 \quad The nine-date exclusion}
+Dates below are BJD TDB minus 2450000. The printed epoch identifies a
+data row. It imposes no revolution count. Let $e_j$ be prediction minus
+date in seconds, after moving each date independently by at most $m w_j$,
+where $w_j$ is its printed half-width in seconds. Define
+\[
+ D_9=\max_{j\in I}|e_j|,\qquad
+ L_9=\max(D_9,|e_{\rm h140}-e_{\rm b1964}|).
+\]
+\begin{center}
+\begin{tabular}{@{}lrr@{\hspace{9mm}}lrr@{}}
+\toprule
+$I$ & Date & $w_j$ (s) & $I$ & Date & $w_j$ (s)\\\midrule
+b78 &7440.36499&16.416 & f58&8205.32761&23.328\\
+c70 &7452.33467&12.960 & g0&7665.35136&41.472\\
+d33 &7803.79084&39.744 & h59&8769.83809&46.656\\
+e182&8770.47845&31.104& b1964&10289.8849446&0.84672\\
+&&&h140&10289.88762392&25.8336\\\bottomrule
+\end{tabular}
+\end{center}
+\topic{Theorem 1.}
+Assume the repeating-orbit enclosures in Sections 2--4 and 10.
+For every allowed mass, section point, orientation, fixed sightline,
+epoch, positive clock rate, assignment of visible events and date
+displacement, the following lower bounds hold. A missing required event
+fails the test.
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule $m$ & $D_9$ at least (s) & $L_9$ at least (s)\\\midrule
+0 & \textbf{4057.759942} & 4244.952268\\
+1 & 4026.204769 & 4211.943824\\
+3 & \textbf{3963.094421} & 4145.926937\\\bottomrule
+\end{tabular}
+\end{center}
+The lag uses the same two displaced dates. It adds no independent
+observation. The allowances have no statistical coverage interpretation.
+Section 5 gives the proof. Section 7 introduces a different initial-value problem.
+\newpage
+\hd{2 \quad The dynamical and optical domain}
+Set $G=m_0=1$ and, for $-1\le s\le1$, use planet masses
+\[
+10^{-6}(45.125,43.311,13.073+0.010s,23.293,35.082,44.521,10.983).
+\]
+Use canonical $(X_i,p_i)$, $w_i=p_i/m_i$, $r_{ij}=|X_i-X_j|$,
+$n_{ij}=(X_i-X_j)/r_{ij}$, $U_i=\sum_{j\ne i}m_j/r_{ij}$.
+The conservative ADM Hamiltonian $H=H_N+\lambda H_1$ includes all eight bodies. We take\\
+ $\lambda=960682505569839/12500000000000000000000$ and $\eta=\sqrt\lambda$.
+\begin{align*}
+H_N&=\tfrac12\sum_i m_i(w_i^2-U_i),\qquad w_i^2=w_i\cdot w_i,\\
+H_1&=\sum_i m_i(U_i^2/2-(w_i^2)^2/8)\\
+&\quad-\sum_{i<j}\frac{m_i m_j}{4r_{ij}}
+ [6(w_i^2+w_j^2)-14 w_i\cdot w_j-2(n_{ij}\cdot w_i)(n_{ij}\cdot w_j)] .
+\end{align*}
+Set total canonical momentum to zero and the mass barycenter at the origin
+initially. Use $x=(X_i-X_0,w_i-w_0)_{i=1}^7$. Velocities are $H_{p_i}$.
+
+\textbf{Branch.} The entrance $x_*(s)$ is the first knot of the planar
+72-flight shooting zero selected by the \src{https://doi.org/10.5281/zenodo.25130869}{v2 family polynomial}
+in the replay (both phases restored, fixed nominal integral levels).
+Use the unique root in its $10^{-16}$ shooting ball. See the files\\
+\texttt{family-polynomial.json} and \texttt{full-range-certificate.json}
+in the full-orbit directory. The phase rows fix the b and d entrance
+ordinates to the recorded constants.
+The period $150<T<151$ and signed counterclockwise advance $\Theta<0$
+give longitude gains $G_i=W_i+\Theta/(2\pi)$ in turns,
+$W=(24,15,9,6,4,3,2)$. This selector excludes remote branches.
+
+\textbf{Lift.} Let $D$ be the derivative of $(H,\mathbf J)$, with $\mathbf J$
+total angular momentum, and let $N$ have columns the flow and axial
+rotation generators at $x_*$. Take
+\[
+ x=x_*+u+z,\quad u\in\ker D\cap\ker N^\top,\quad
+ \|u\|_2\le1.03\ee{-12},\quad z\in{\rm im}\,D^\top .
+\]
+Choose the unique local correction restoring those four levels,
+$\|z\|_2\le10^{-24}$. The 36 orthonormal coordinates mix 24 planar and
+12 physical vertical directions. Also allow the image under
+$(q,w_{\rm rel})\mapsto(Jq,-Jw_{\rm rel})$, $J={\rm diag}(1,-1,1)$, for relative positions and proxies.
+
+\textbf{Observation.} For a fixed unit vector $n$, $P=I-nn^\top$, solve
+\[
+ \ell=t-\eta n\cdot X_i(t)=t_0-\eta n\cdot X_0(t_0),\quad
+ B=8000+S(\ell/T-\phi),\quad A=X_i(t)-X_0(t_0).
+\]
+Use the local stellar root $|t_0-t|<0.0017$. Require $|t|\le18500$,
+$n\cdot A>0$ and a stationary local minimum on the continued trajectory of
+$\|PA\|^2/2$ inside the apparent threshold (0.048 for witnesses, positive
+and up to 0.060 separately for exclusions). A minimum caused only by clipping at a window edge
+does not count. Missing required events fail.
+Use one real $\phi$ and one rate, without instrument offsets or phase resets.
+In the four-anchor test allow an arbitrary integer origin per planet.
+\newpage
+\hd{3 \quad From a reduced map to an inertial clock}
+The clock sets a time unit $u_t=86400S/T$ seconds and length unit $c\eta u_t$,
+with implied stellar gravitational parameter $(c\eta)^3u_t$.
+For $35\le S\le37$ the length unit lies in $[1.670,1.767]\ee9$ m.
+With $K$ the bound on $\|D^+\|$ times the level Hessian bound,
+$\rho=1.03\ee{-12}$ and $d=10^{-24}$,
+$K(\rho+d)^2/2<d$ and $K(\rho+d)<1$ give the lift by contraction.
+At fixed member and frame the initial position and proxy blocks thus change
+by at most \textbf{1.82 mm} and $8.561\ee{-8}$ m/s.
+The proxies are momenta per mass relative to the star. This scale illustrates
+how little of the observationally plausible state space the theorem tests.
+
+\textbf{Shooting premise.}
+The degree-12 predictor is checked on eight closed mass intervals with boundaries\\
+$-1,-2/3,-1/2,-1/3,0,1/3,1/2,2/3,1$.
+For shooting radius $10^{-16}$ the defect is below $9.83386\ee{-18}$
+and contraction factor below 0.509614. The two omitted closing rows
+follow by conservation and an invertible averaged two-row minor.
+Uniqueness on shared faces and the nominal E36 inclusion identify one branch.
+The packet supplies these interval premises and the spatial map estimates.
+
+\textbf{Transport.}
+Let $F$ be the return with signed time and rotation correction and
+$L=DF(0)$ its isometry in the invariant norm. Put $r_*=9.25\ee{-8}$.
+For the degree-11 modified energy $\mathcal E$, take the relative distortion
+bound $\delta$ through the trial image radius $<9.334\ee{-8}$ and set
+$H_*=(1-\delta)r_*^2$. The signed segment bounds give, on the input ball,
+\[
+ \|F x-Lx\|\le\beta r_*^2,\quad\beta r_*<0.011,\quad
+ |\mathcal E(Fx)-\mathcal E(x)|\le D_*,\quad
+ (\mathcal E_0+128D_*)/H_*<0.92^2.
+\]
+Since $\mathcal E(x)/H_*\ge\|x\|^2/r_*^2$ also on the trial image,
+induction works forward. For $\|y\|\le0.92r_*$ the continuous map
+$x\mapsto L^{-1}(y-(Fx-Lx))$ takes the closed ball strictly into itself.
+Brouwer supplies a preimage and the same drift budget controls it.
+Flow uniqueness identifies the reconstructed past. Each sign covers at least
+19000 time units. Summing the signed corrections before taking magnitudes
+bounds the same-time state error by
+\[
+ 8.674\ee{-8}+128(3.710\ee{-10})(\sup\|f\|+\sup\|x\|)<6.10\ee{-7}.
+\]
+Here $f$ is the raw field. The coarse sector screen uses $10^{-6}$.
+The refined affine timing bounds use $6.10\ee{-7}$.
+
+\textbf{Continuous longitude.}
+First-exit radial and torque estimates ensure positive winding.
+Lift each knot by subtracting straight winding and checking the residual
+argument and increment. Between knots charge $\sup|\theta''|\,\Delta t^2/8$
+for linear interpolation. A sharper mass--time surface uses 16 substeps
+per panel, total degree 16 and a continuous defect estimate, with planar
+state error at most $2.9905137\ee{-12}$. Spatial transport is charged separately.
+For an independent reading of the continuous bound, see
+\texttt{SURFACE.md} for the normalized time defect, the initial uncertainty
+on each panel and the propagation inequality. Interpolation is applied to
+lifted longitude only after bounding angular acceleration along the flow.
+\newpage
+\hd{4 \quad From apparent minima to eight admissible boxes}
+Both emission maps have positive derivatives. In arrival time, set
+$V_k=\dot X_k/(1-\eta n\cdot\dot X_k)$ at the respective emissions.
+With primes denoting arrival derivatives, the event and slope are
+\[
+ g=PA\cdot P(V_i-V_0),\qquad
+ g'=\|P(V_i-V_0)\|^2+PA\cdot P(V_i'-V_0').
+\]
+Bounds on the star follow from canonical recoil and its ADM velocity.
+Seeing h requires $|n_z|<0.0114$. In that strip front sectors give
+$n\cdot A>0.9821$, $g'>0.16186$ throughout, and opposite strict face signs.
+The complement misses the disk or lies behind the star. For subsets lacking h
+use the separate planet visibility bounds. Direct nominal brackets also use
+signed interval Picard boxes on substeps from each shooting knot and Taylor
+remainders evaluated on the entire boxes. The endpoint tapes alone do not
+bound intervening times.
+
+
+\topic{Counting events without a period prior.}
+Let $\theta_i$ denote lifted forward longitude in turns, $u=t/T$,
+$\sigma=\pm1$ the orientation and $\psi$ a common azimuth in turns.
+Then $\sigma\theta_i(\sigma u)=k_j+\psi+\epsilon_j$, with integer $k_j$.
+The error covers the spatial and apparent-angle terms. Front-sector
+uniqueness and positive winding order successive visible turns.
+
+Set $R=86400S$ seconds per return. Any counterexample to a displayed
+bound on page 1 matches every printed date within $B_*=4400$ s, since
+$4244.952268+3(46.656)<4400$. For the b or h pair let $\Delta$ denote
+its printed separation in seconds. The positive integer gap $k$ satisfies
+\[
+ G_i(\Delta-2B_*)/R-\alpha_i\le k\le
+ G_i(\Delta+2B_*)/R+\alpha_i .
+\]
+Here $\alpha_i<1$ covers the range of the winding residual, both angular
+errors and both delay allowances. The b span, $T>150$, $|t|\le18500$
+and individual light delays below $0.0016$ imply
+$R\ge150(\Delta_b-2B_*)/37000.0032$. Thus enumeration is finite.
+Intersecting both clock ranges leaves 1,709 gap pairs before the mass test.
+
+\topic{Eliminating the common phase.}
+In each of 64 closed mass cells let $\varphi$ be the return coordinate at
+the printed b78 pivot in the affine clock. For date offset $\Delta_j$,
+enclose $k_j-G_i\varphi+\psi$ by $G_i\Delta_j/R$, the signed initial angle
+and winding residual, the event error, the positive delay term
+$[0,G_i^{\max}\mathrm{delay}_i/150]$ and $\pm G_i^{\max}B_*/R_{\min}$.
+Subtract label offsets, using the enumerated gaps for the later b and h.
+By shifting integer reference returns and a common integer, normalize the
+b offset to zero and c to $0,\ldots,8$ since $W_b-W_c=9$. All physical
+error budgets remain attached to the original emissions.
+
+Use $G_i=fG_b+(1-f)G_c$, $f=(W_i-W_c)/9$, retaining signs. Enumerate each
+possible integer, intersect pair constraints on $\varphi$, then intersect
+the $\psi$ intervals. Only cells 35--42 (indexed from zero) survive, with
+gaps $(1886,81)$, $\sigma=-1$ and offsets $(0,4,119,96,82,75,67)$.
+No other dates constrain the screen.
+\newpage
+\hd{5 \quad Bounding the error over each closed box}
+At the central azimuth and mass of a subbox, bracket a reference crossing.
+Inverting the mean angular speed over the entire possible displacement
+gives the following necessary enclosure for prediction in seconds relative
+to day 8000,
+\[
+ O+R(a_j+b_j\Delta\psi+c_j\Delta s)+[-d_j,d_j].
+\]
+The common variables are the epoch $O$, the rate $R$ and the two offsets.
+Only the polynomial part of the mass--time surface and the closure is
+differentiated. Charge the continuous defect pointwise. For reciprocal
+speed $b\pm e_b$, angular mismatch at most $B$, omitted angular error
+$E$ and delay radius $e_L$ in returns, include
+$R_{\max}[e_L+B e_b+E(b+e_b)]$ and coefficient rounding in $d_j$.
+This step uses the positive lower angular speed and its curvature bound.
+
+\topic{A rational lower certificate.}
+Let $y_j$ be printed seconds relative to day 8000. Choose nonzero
+integer weights $v$ on the dates and optionally on the lag. Combine the
+lag weight into the h140 and b1964 entries with opposite signs to form
+$z$ on dates. Require $\sum z_j=0$. With half-widths $p,q$ in azimuth
+and mass, respectively, set
+\[
+ C=z\cdot a-p|z\cdot b|-q|z\cdot c|.
+\]
+Epoch cancels exactly. Bounding the weighted error both ways gives
+\[
+ \frac{\min(R_- C,R_+ C)-z\cdot y-\sum_j|z_j|(d_j+mw_j)}
+      {\|v\|_1}
+ \ \le\ \begin{cases}D_9&\text{dates only},\\ L_9&\text{with lag}.\end{cases}
+\]
+Only the affine clock expression takes its extrema at the endpoints here.
+The nonlinear quantities already cover the full interval. The denominator
+uses the weights before combining. The uncertainty cost uses the weights
+after combining.
+
+Bisect alternately in azimuth and mass as needed. A numerical linear
+program proposes weights. The checker reconstructs the eight boxes and
+their subdivisions and evaluates the displayed expression with exact
+rationals, including every leaf. Rounding the minima down proves Theorem 1.
+
+\topic{Which dates are essential?}
+Among subsets of $I$ alone, the central date-only bound of 4057.759942 s
+holds exactly for those containing d33, f58, g0, h59, b1964, h140 and at
+least two of b78, c70, e182. To preserve all six lower bounds with the
+same definition of each objective, e182 is also required.
+The appendix gives the deletion proof and counterexamples.
+\newpage
+\hd{6 \quad The full sample and the historical conjunction}
+Take the decimal dates in \src{https://arxiv.org/html/2006.13826v1\hashmark A1.T13}{Ducrot et al., Table 13}.
+A rational median-slope cycle check drops b334 and d90 from 159 rows before fitting.
+Retain even the 0.42-day half-width at f$-1$. Counts from b to h are
+$(53,39,19,17,13,9,7)$. Add b1964 and h140 at 10289.8849446 and 10289.88762392
+from \src{https://arxiv.org/html/2409.11620v1}{Agol et al.\ (2024)}.
+Dates are BJD TDB minus 2450000. The historical lag is $+231.493248$ s.
+Write $r$ for the Spitzer errors and $b,h$ for the two added errors,
+all computed as prediction minus measurement in seconds.
+
+
+\topic{Corollary 1.}
+Over the domain of Section 2 with unrestricted $S>0$, the following
+intervals contain the infima in seconds. Apply the Section 1 shifts
+independently to \emph{all} 159 rows. The same shifted b and h enter
+their dependent lag. Each objective is optimized separately.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule $m$& Peak on 159 dates & Peak including $h-b$\\\midrule
+0 & $[4057.984432,4058.373905]$ & $[4245.139672,4245.537306]$\\
+1 & $[4026.429303,4026.819019]$ & $[4212.131499,4212.529010]$\\
+3 & $[3967.053383,3967.417215]$ & $[4147.511461,4147.876034]$\\\bottomrule
+\end{tabular}
+\end{center}
+The nine-row cover applies by restriction. Pairing each remaining date
+with its same-planet pivot forces a unique integer difference even with
+the two width allowances. Reapply the Section 5 dual to all rows.
+The upper witnesses bracket the actual roots on edge-on reference
+orbits. For the unshifted Spitzer rows alone the original RMS and peak
+infima lie in $[1826.435112,1826.645458]$ and $[3750.812648,3751.204765]$ s.
+See the appendix for the pair cut and uncertainty convention.
+
+\topic{Two further tests restrict the clock.}
+For $35\le S\le37$ days per return the greatest number of Spitzer matches
+within 300 s each is \textbf{98}, or \textbf{82} if both historical dates must
+also match within 300 s each. These sharp counts allow skipped revolutions.
+
+Sweep closed phase bands outward on a $10^{-12}$-turn grid, removing an
+interval just after its last included integer. Sum planetary maxima and refine
+by common phase, mass and rate. Giving each required extra band weight 158
+isolates solutions matching both. The replay includes attaining witnesses.
+
+\topic{Four anchors.}
+With the same 35--37 day scale and the printed revolution differences, matching just
+b78, b958, h0, h59 within 300 s each forces a predicted h140 minus b1964
+lag of at least \textbf{4279.458553 s}. Both orientations admit exact
+four-anchor fits. Use seconds for the four times. Let $b_0,b_1$ correspond to days 7440.36499 and 8769.94191 and
+$h_0,h_1$ for 7662.55449 and 8769.83809 days. Put $p=1006/880$, $q=81/59$.
+The affine extrapolation
+\[
+ (h_1-b_1)+q(h_1-h_0)-p(b_1-b_0)>10111.335953\ {\rm s}
+\]
+changes by at most $600(1+p+q)$ s under the anchor tolerances.
+For each planet subtract that extrapolation from the final event.
+The resulting three coefficients annihilate epoch and linear drift.
+Bound the remaining nonlinear terms at a shared phase per planet over
+64 mass cells and 1728 phase cells, allowing the phases to vary independently.
+The all-view bound in \texttt{SIGHTLINES.md} gives the stated 4279.458553 s.
+Even $231.493248+600$ s falls short by over 3447 s.
+Within the repeating comparison the finite-speed convention shortens the
+spacing by 23.41--26.69 s at unchanged calibration. The separate stellar
+emission leg accounts for less than 0.027 s. 
+
+
+\newpage
+\hd{7 \quad A different state fits the earlier dates}
+The exclusion depends on the chosen neighborhood. We now leave the
+shooting family altogether. Fix the same ADM equations with $s=0$ and
+the exact dyadic state recorded in \texttt{joint/state.txt}. This state was
+constructed after the b/h measurements were known. The full raw ball
+$\mathcal B$ has radius $3.44693\ee{-16}$ in all 42 dimensionless
+relative position and momentum-proxy coordinates, with no requirement
+to preserve the four section levels. Use the recorded direction of the
+initial-value problem, without adding a time-reversed trajectory.
+The planet emission window is $[-2400,10000]$.
+
+Keep the moving-star light equation of Section 2. Write
+$B=B_0+U\ell/86400$ with $B_0$ in days and $U>0$ in seconds per unit
+model time. No return period enters this clock. A calibration uses
+one sightline and one such affine clock for every event.
+
+\topic{Proposition 2 (conditional calibration).}
+Assume the signed flow, variation and event enclosures of Section 10.
+Choose any state in $\mathcal B$, any tilt $|n_z|\le0.006$, and any
+target triple consisting of printed b78 and independent choices of b1964
+and h140 within their respective six-reduction hulls. For each choice
+there exist an azimuth, an epoch and a positive rate interpolating all
+three targets. Apparent radius 0.048 suffices. This remains true when
+the target intervals are enlarged on each side by $(1,0.2,1)$ seconds.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule Targets & Spitzer peak at most (s)& Largest ratio at most\\\midrule
+Product of hulls &138.319701&2.777347\\
+Padded product &140.187463&2.921089\\\bottomrule
+\end{tabular}
+\end{center}
+The peak compares to the 157 unchanged Spitzer dates. The ratio is the
+largest absolute error divided by its own quoted half-width over all 159
+original dates, including the printed Agol values. Reductions reuse photons.
+The choices of calibration may change with the state, tilt and triple.
+For reproducibility, the exact hulls are the rational endpoints in
+\texttt{results/triple.json}, under \texttt{tests/reductions/targets\_s},
+divided by 86400 for days.
+
+\topic{Argument.}
+On each signed step the ADM graph bounds the polynomial defect throughout
+the step. Variational bounds propagate the dyadic rounding and nonlinear
+remainder. Eliminate the affine clock using the two b events. Opposite
+signs of the h residual bracket an azimuth for every allowed input, with
+at least 9.097 s margin even after padding. Its derivative exceeds
+216403 s/rad on the calibration interval. A second sign test localizes the
+solution to $|\psi|\le10^{-4}$ radians in this chart. There the front
+coordinate exceeds 1.001530, the arrival slope exceeds 0.183420 and each
+impact is below 0.032303. Bounding the other arrivals at this same
+calibration gives the table. See \texttt{JOINT.md} for the signed tests.
+\newpage
+\hd{8 \quad A historical contradiction for the finite arc}
+Use two other rows from the previously opened Agol (2024) table.
+Both epochs are disjoint from the 159 earlier constraints. Here
+\emph{earlier} refers to the order of the tests. This comparison is
+retrospective. It makes no assumption of statistical independence.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule Row & BJD TDB minus 2450000 & Half-width (s)\\\midrule
+d549 &9893.313946 &5.1840\\
+f265 &10111.185753 &3.7152\\\bottomrule
+\end{tabular}
+\end{center}
+\topic{Theorem 3 (conditional extension test).}
+Assume the signed IVP and mesh bounds of Section 10. For every state
+in $\mathcal B$ retain the same finite window. Allow every fixed sightline,
+every $B_0$, every $U>0$, arbitrary integer assignments and apparent
+cutoffs up to 0.060. Require compatibility with the earlier 159 dates as
+specified below. Under that condition the larger of the absolute d549
+and f265 errors is at least the tabulated number of seconds, allowing
+each of these two dates independently to move by $m$ of its own widths.
+All 161 matches must use the same clock and view. Missing events fail.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule Earlier condition & $m=0$ & $m=1$ & $m=3$\\\midrule
+Wide &\textbf{358.294140}&353.863746&\textbf{345.002959}\\
+Padded anchors &419.805257&416.090057&408.659657\\
+Capped widths &415.305147&410.870365&402.121803\\\bottomrule
+\end{tabular}
+\end{center}
+Wide allows 300 s on each Spitzer row and 300 s beyond each independent
+b/h hull. Padded anchors allows 300 s elsewhere and requires the three
+padded target intervals of Section 7. Capped widths allows the smaller of
+300 s and three printed widths at each earlier row. In particular no
+wide-compatible calibration can add both dates at 300 s, even at $m=3$.
+
+\topic{Proof.}
+The signed eighth-step mesh and curvature bounds enclose unwrapped
+longitude between knots. The earlier constraints leave three coarse
+wide charts. Affine separation removes two. For both added rows require
+an error at the printed center of at most 450 s, since outside this gate
+even $450-3(5.184)=434.448$ exceeds all the bounds. For each condition
+the surviving b1964 index is 1964 and the added relative turn differences
+are forced to $-1415,-1699$. Use the entire gate in bounding phase,
+reciprocal speed and delay.
+
+At trial level $g$ use two affine inequalities per date in epoch, rate
+displacement and rate times angular displacement. Add $g+mw_j$ on the
+two new dates. Positive rational row weights annihilate all three
+coefficients with weighted right side $-1$. If $C>0$ is their total weight
+on the added rows, feasibility requires level at least $g+1/C$.
+The central wide support uses b222$-$, d549$+$, f265$-$, h59$+$.
+The exact supports are in \texttt{tight.json}.
+
+These bounds apply even if the azimuth and clock are chosen afresh
+subject to the earlier inequalities. They do not preclude fits from
+other initial states. A separate common-tolerance calculation in the
+appendix lets all 161 residuals compete for one tolerance. It no longer
+imposes the wide 300 s test on the earlier rows.
+\newpage
+\hd{9 \quad What the numerical forecasts can establish}
+\src{https://arxiv.org/html/2611.04332v1}{Ormel, Yi \& Huang's fixed-point approach}
+motivates a split into two angular rates. Much larger improvements come from
+motion toward \src{https://arxiv.org/abs/2010.01074}{Agol et al.'s 2021 TTV solution}.
+One amplitude (1.004051) along an osculating Jacobi direction to that
+\src{https://zenodo.org/records/4060252}{published template}, one rotation and
+two clock constants give the first primary model. Its template uses wider
+historical data. The second primary fits 28 Jacobi coordinates using Spitzer.
+All three fitted coupled examples below evolve under the nominal ADM equations.
+\begin{center}
+\small\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{RMS error (s)}&Predicted\\
+& Spitzer& b/e (22)& Ground (8)& h$-$b (s)\\\midrule
+Archived reverse geometry&2197.00&13273.17&1339.40&35253.03\\
+Seven affine clocks&618.80&1336.52&89.05&9888.34\\
+Two rates (\texttt{rate5})&1755.51&6016.19&767.98&9513.74\\
+2021 with arrival correction&44.50&183.67&26.76&$-1599.63$\\
+One shape direction&47.78&171.15&51.70&$-1750.80$\\
+Spitzer only, 28&26.52&160.90&25.07&$-1341.61$\\
+Spitzer only, 14 (secondary)&74.93&101.74&31.13&$-1780.53$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The archived geometry was fixed before this comparison. Theorem 1 optimizes
+a different question. All three coupled fits miss the historical sign.
+Agol et al.'s updated 2024 array, scored after opening and incorporating
+earlier JWST data, gives \textbf{116.49 s} on b/e, better than both primaries.
+We infer neither a minimal dimension nor superiority to modern TTV models.
+
+Local locks on 26 December 2026 at about 22:45:22 UTC bound 14 arrays
+and the estimator before test flux analysis and scoring. The roster used
+headers. Previously opened 23 JWST and 11 other rows were historical.
+Eleven separate NIRSpec visits (6456 and 9256) yielded b/e pairs.
+Three open visits were controls. Ground epochs test interpolation.
+These public data and local hashes give no external time attestation.
+
+\topic{Estimator dependence.}
+The empirical estimator uses paired edges near Spitzer affine predictions
+and symmetric profiles with a spline baseline. It uses 18 s bins and a
+30 s comparison. Both flagged events in visit 007 of program 9256 remain.
+The alternate e544 estimate shifts by $+30.212$ s. Four of 51 archived
+Windows versus Apple timing comparisons exceed the prescribed 0.25 s
+tolerance, all in the primary reduction of that visit. The e shift is
+$-8.615$ s. Two starts on the same Windows objective converge to different
+local solutions with penalized half-losses 1888.028203 and 1888.227088.
+The refined e centers differ by 8.622 s. This is a failed portability test.
+The frozen primary scores still use the Apple values.
+
+\topic{Hubble.}
+Under the padded calibration of Section 7, h74 differs from both
+published central times by more than 300 s. At h35 and h58 the
+Gressier central values lie within 300 s, while the Garc\'ia values
+do not. These are comparisons with reductions of the same visits.
+We accept no h74 point measurement. Neither theorem uses HST.
+\newpage
+\hd{10 \quad Evidence and limits of the computation}
+\topic{Repeating premise.}
+Theorem 1 and Corollary 1 take as inputs the native shooting enclosures
+for the E36-connected branch, the inverse and physical column estimates,
+the spatial lift and signed transfer bounds, and the continuous reference
+surface and event enclosures. A fresh isolated assembly from the archived
+records verified that 78 signed cells cover 82 original panel domains
+over 72 panels. On panels 37 and 53, one signed cell covers four and
+two original domains respectively. The assembly
+reproduced the original eight-interval full-range certificate byte for
+byte. The 64 uniform screening cells in Section 4 serve another purpose.
+
+\topic{Finite-arc premise.}
+Proposition 2 and Theorem 3 require the native signed per-step IVP
+defect and variational transport inequalities for the joint ball, with
+coordinate and event bounds over the whole window. The secondary mesh
+has 19,200 backward and 80,000 forward eighth steps for the joint arc.
+The native records include meridian information and running bounds at
+checkpoints. They do not retain all per-step defect polynomials and
+variational matrices. Independent integration requires rebuilding the
+native kernels and regenerating those inequalities. Neither checking a
+hash nor matching endpoint samples supplies them.
+
+\topic{Replay.}
+The earlier ledger covers 62 components and 241 invocations with archived
+native evidence. It preserves unsuccessful attempts. In this revision
+the compact checker reconstructed the integer cover and every support
+without the proposing optimizer. It rejected a corrupted weight.
+The joint calculation rebuilt the continuous geometry from the signed
+records. The accompanying guide separates these checks from a native rebuild.
+
+\topic{Numerical portability.}
+The Windows angular ledger is canonical. Apple silicon changed 138
+endpoints by at most $1.138\ee{-12}$ turns. An independent interval
+audit at 31,808 interior knots and both seams proves containment in
+the original residual boxes after interpolation, with margin
+$2.2921\ee{-5}$ turns. For the score files, left-to-right summation
+reproduces the archived bytes. Compensated summation changes 59 floating
+margin fields by at most $7.28\ee{-12}$ s, leaving both CSVs identical.
+Neither result repairs the extraction discrepancy in Section 9.
+
+\topic{Scope.}
+The model omits spin, tides, dissipation and additional bodies.
+The optical rule omits light bending, Shapiro delay, stellar activity
+and photospheric timing biases. These tests neither identify the observed
+architecture nor establish long-term stability outside verified domains.
+
+\topic{Provenance and assistance.}
+The linked publications identify the source tables and comparison models.
+The replay inventory records row filters, observation identifiers, hashes
+and split history. AI assistance was used in mathematical exploration,
+programming, numerical checks and manuscript preparation.
+\topic{Software.} \emph{Verified timing bounds for a TRAPPIST-1 relative
+periodic orbit --- replay companion}, v1.0.0. See the companion README
+for the scope of the executable checks.
+\newpage
+\hd{Appendix A \quad A compact audit of the nine dates}
+For each subset ask whether \emph{every} allowed model has date-only
+peak at least 4057.759942 s on those rows at their printed values.
+Keep the physical domain and the free positive clock of Theorem 1.
+Missing events matter only on required rows.
+
+\topic{Three deletions preserve the threshold.}
+Dropping b78, c70 or e182 separately leaves 11, 35 or 38 candidate
+boxes respectively in a second enumeration. For this enumeration use
+b1964 and h59 as pivots. Work in reciprocal rate. Each date's integer
+offset satisfies
+\[
+ K_j=G_i\varphi-\psi+A_j+B_j/R
+\]
+with interval intercept and slope as in Section 4. Here $B_j$ denotes
+a slope, including the 4400 s timing budget. Normalize the b1964
+offset to zero and that of h59 to one of $66,\ldots,87$, a full
+residue system modulo 22. For $p=W_i-2$, $q=22-p$, subtract $p$
+times the b equation and $q$ times the h equation from 22 times the
+date equation. Both unknown phase terms cancel. Enumerate the remaining
+integers while intersecting the necessary reciprocal-rate intervals.
+The h pair has a strictly positive turn gap. Intersect all original
+pair and azimuth bounds again. Applying the Section 5 supports gives
+central lower bounds of 4057.990596, 4057.766522 and 4057.766524 s.
+
+\topic{Six single deletions and three double deletions fail.}
+These are upward-rounded upper bounds from individual bracketed
+witnesses. The columns list the dates omitted, with
+$B={\rm b78}, C={\rm c70}, E={\rm e182}$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule Omit & d33& f58& g0& h59& b1964& h140\\\midrule
+Peak (s)&3865.126&3850.330&2166.792&3080.532&3731.517&3941.772\\\bottomrule
+\end{tabular}
+
+\begin{tabular}{@{}lrrr@{}}
+\toprule Omit & $B,C$ & $B,E$ & $C,E$\\\midrule
+Peak (s)&1418.522&715.457&3365.268\\\bottomrule
+\end{tabular}
+\end{center}
+Every remaining failing subset inherits one of these witnesses by
+restriction. This proves the date-only classification without assigning
+a cycle to a missing observation.
+
+\topic{All six entries.}
+For the two deletions $B$ and $C$ the checker verifies every column
+and row of Theorem 1 directly. With $E$ omitted an explicit central
+witness has lag-inclusive peak at most 4229.376 s, below 4244.952268 s.
+Thus exactly the full set and the two single deletions $B$ or $C$
+preserve all six entries. This argument keeps both lag endpoints when
+testing the lag. It says nothing about minima on unrelated data, a
+lag alone with altered event requirements, or arbitrary replacements.
+\newpage
+\hd{Appendix B \quad Two minimax problems}
+\topic{Repeating family, 159 rows.}
+For a counterexample at level $H$ in Section 6, the nine pivot rows
+still lie within 4400 s of their printed dates. On each surviving box,
+a remaining row $j$ and the pivot $k$ of planet $i$ have turn
+difference in
+\[
+ \frac{G_i}{R}\big[y_j-y_k\pm(2H+m(w_j+w_k))\big]
+       +[-\alpha_i,\alpha_i].
+\]
+Every such interval contains just the printed integer difference,
+including for the wide f$-1$ row. All 159 dates then enter a single
+affine support calculation. For the upper endpoint choose a fixed
+reference orbit, epoch, azimuth and rate. Use opposite signs at
+the bracket faces and enclose both stellar delay and arrival time.
+Clip the midpoint residual to $[-mw_j,mw_j]$ to select one allowed
+displacement per date. Charge the full remaining interval, subtracting
+the two displaced residual intervals for the lag. This is a sufficient
+construction and need not optimize the displacements.
+
+\topic{Finite arc, 161 rows.}
+Keep the state, window, optical rule, arbitrary assignments and clock
+of Theorem 3. Keep the first 159 \emph{printed dates fixed}, including
+the Agol b/h centers. Use no reduction hulls and impose no prior
+300 s constraint. Permit only d549 and f265 to move independently by
+$m$ quoted half-widths. Take the infimum of the largest absolute
+residual over all 161 rows, allowing those shifts. No separate lag row
+is included. Under the same signed IVP premises this infimum lies in
+the following intervals.
+\begin{center}
+\begin{tabular}{@{}crr@{}}
+\toprule $m$ & Lower (s)& Upper (s)\\\midrule
+0&345.445014&346.678455\\
+1&341.983932&343.208391\\
+3&335.061768&336.268263\\\bottomrule
+\end{tabular}
+\end{center}
+At each lower endpoint, test that common tolerance on the original
+159 dates and add $mw_j$ to the tolerance of each new row. Recompute
+the period and integer constraints from scratch. Three charts remain
+with b1964 indices 2012, 1988 and 1964. Exact positive combinations
+of the signed inequalities on each chart have zero coefficients and
+negative right side. Conversely, one edge-on calibration per row of
+the table gives 161 directed crossing brackets with strict signs,
+positive slopes and the stated tolerance after the allowed shifts.
+
+The two tables answer different feasibility questions. Neither is
+a statistical comparison of model classes. The companion contains all
+supports, witness parameters and replay commands.
+\clearpage
+\lhead{\small\color{ink}SUPPLEMENT \quad / \quad HST GO 15304}
+
+
+{\fontsize{24.88}{26}\selectfont\bfseries\color{ink}What the HST cadence can measure\par}
+\byline
+\topic{Decision.} Keep h74 out of a point-timing fit. The historical
+non-repeating arc disagrees with published HST center estimates under
+the five-minute rule. The observations do not establish a reliable
+independent h74 midpoint in this analysis. Neither the nine-date
+exclusion nor the separate d549/f265 test uses HST.
+
+\hd{S1 \quad Missing contacts and the choice of center}
+\src{https://arxiv.org/abs/2203.13698}{Garc\'ia et al.} and
+\src{https://arxiv.org/abs/2112.05510}{Gressier et al.} used the same
+HST/WFC3 G141 visits. The two reductions and our calibrated FLT pilot
+share photons. The pilot did not repeat detector processing at the
+individual-read level. The table reports retained integrations overlapping
+partial phases at each optimizer location for the assumed geometry.
+Profile span includes gaps between disconnected timing solutions.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule Visit & Used & Ingress / egress & RMS (ppm) & Span (s)\\\midrule
+h35&41/61&3 / 0&1343&904\\
+h58&33/51&3 / 0&150&96\\
+h74&33/51&0 / 0&161&656\\\bottomrule
+\end{tabular}
+\end{center}
+All three fail the pilot's requirement to sample both contacts.
+At h35 a possible planet c overlap complicates the baseline.
+The sampled h58 ingress provides a useful comparison.
+At h74 exposure \texttt{idhs04g1q} ends 49.2 s before egress starts at
+the pilot center. At the Garc\'ia center two retained integrations sample
+egress. At the Gressier and historical joint centers none do.
+A changed mask moves the h74 pilot center by 1903 s and degrades the RMS
+to 600 ppm. Numerical agreement between transit templates cannot resolve
+this baseline ambiguity.
+
+\hd{S2 \quad A locally locked injection experiment}
+For each visit we kept the 51 real exposure midpoints, gaps, HST orbit
+and sequence numbers. We used the recorded geocentric BJD TDB times
+without a second barycentric correction. Synthetic normalized flux
+replaced the measured flux. The circular template uses period
+18.7672745 days, scaled semimajor axis 109, impact parameter 0.448,
+radius ratio 0.059 and quadratic limb coefficients $(0.19,0.36)$.
+An independent disk integral and 32-node Gauss--Legendre quadrature
+integrate the transit times its baseline over 112.007996 s per exposure.
+The largest change at 64 nodes was below 0.010590 ppm.
+
+Cross seven visit/center choices with two ramps and two noise laws.
+Each cell has 64 seeded trials, giving 1,792 curves. The estimator receives
+the cadence and synthetic flux. Truth is used for scoring after recovery.
+The lock is local, the cadences were previously inspected and there was
+no external blinding or time attestation.
+\newpage
+\hd{S3 \quad Recovery, abstention and false exclusions}
+Use a linear visit trend and a falling exponential ramp. In R0 its
+amplitude is 2000 ppm and its decay time 300 s. In R1 these are
+12000 ppm and 600 s on the first orbit, then 2000 ppm and 450 s.
+Both noise laws have 160 ppm marginal standard deviation. The second adds
+within-orbit correlation $0.5\exp(-|\Delta t|/300\,{\rm s})$ off diagonal.
+
+The primary fit drops orbit one and the first two integrations of each
+later orbit and uses a quadratic in elapsed orbit time. Alternatives
+cross the two masks and two baselines. The second mask drops only the
+first exposure of each orbit. The exponential alternative profiles four
+decay times with a separate amplitude for orbit one when retained.
+All 7,168 fits use a 15-subinterval transit template and a full-visit
+search at spacing at most 8 s. Refine up to twelve sampled minima per
+decay choice. The numerical profile set can miss sub-grid structure.
+
+\topic{Locked gate.}
+Each primary cell requires absolute median signed error at most 60 s,
+at least 61/64 recoveries within 300 s, at least 58/64 profile sets
+containing truth with total span at most 600 s, and median absolute
+paired shifts at most 120 s against each alternative. Boundary or
+invalid primary fits fail the median gate. Every cell at a visit must
+pass. The profile threshold is empirical, with no nominal confidence level.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule Visit & Center & Cells passing & Within 300 s & Short hit & Abstain & False\\\midrule
+h74 & Garc\'ia &4/4&256&241&0&15\\
+& Gressier &0/4&197&40&203&13\\
+& Historical joint &0/4&158&16&234&6\\
+& Pilot &0/4&246&183&56&17\\\midrule
+h58 & Garc\'ia &1/4&254&234&8&14\\
+& Gressier &1/4&256&235&0&21\\
+& Pilot &2/4&256&239&0&17\\\bottomrule
+\end{tabular}\end{center}
+Each row pools 256 primary trials for description only. Count a boundary
+or span above 600 s as abstention. Of the others, a short hit contains
+truth and a false exclusion omits it. These last three columns partition
+the trials. This descriptive rule does not change the locked decision.
+
+\topic{Neither visit passed.}
+At h74, 493 of 1,024 trials abstained and 51 of 531 short reports
+missed truth. At h58, 8 of 768 trials abstained and 52 of 760 short
+reports missed truth. At h58 the alternative mask with a quadratic
+shifted median paired centers by 145--334 s in all six R1 cells.
+The synthetic stress cases demonstrate sensitivity at fixed dynamics.
+They cannot assign the observed discrepancy to a physical cause or
+calibrate real-data coverage. See \texttt{INJECTION.md}, \texttt{cells.csv}
+and the per-cell checkpoints in the companion injection records.
+\newpage
+\hd{S4 \quad Which published estimates disagree?}
+For the padded calibration of Proposition 2 use the tilt cap 0.006 and
+the signed HST predictions on the same joint ball. In seconds, subtracting
+each reported center from the corresponding predicted interval gives
+the following outward-rounded bounds.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule Visit & Garc\'ia et al. & Gressier et al.\\\midrule
+h35 & $[575.71,601.18]$ & $[-80.93,-55.46]$\\
+h58 & $[556.56,581.22]$ & $[225.65,250.30]$\\
+h74 & $[1789.97,1814.07]$ & $[1245.65,1269.75]$\\\bottomrule
+\end{tabular}
+\end{center}
+The 300 s test therefore gives different decisions for the first two
+visits. At h74 both comparisons fail. Even the whole interval between the
+two central values with 4.32 s outward padding leaves at least
+1241.337172 s discrepancy there. This conditional calculation says
+nothing about which baseline best estimates a center.
+
+\hd{S5 \quad A two-point limit under synthetic correlated noise}
+This additional calculation is retrospective and separate from the locked
+gate. Compare just the h74 Gressier and historical joint injection centers,
+1257.70 s apart. Give the estimator the R0 baseline, the primary mask
+and the two possible synthetic means. Define the means by the archived
+binary values in \texttt{gaussian.json}, generated by the locked 32-node
+model. Give the 33 fluxes Gaussian noise with scale 160 ppm and the
+within-orbit correlation of S3. This is an ideal continuous Gaussian
+experiment on those fixed mean vectors.
+
+Let $C$ be the correlation matrix and $b$ the difference of the means
+divided by the noise scale. The equal-prior likelihood test thresholds
+the projection onto $C^{-1}b$ halfway between projected means. Its error
+is $\Phi(-d/2)$, $d^2=b^\top C^{-1}b$. The exponential covariance
+kernel is positive semidefinite on each orbit, hence $C\succeq I/2$.
+For a proposed solution $z$ with residual $r=b-Cz$,
+\[
+ d^2=z^\top(b+r)+r^\top C^{-1}r
+ \le z^\top(b+r)+2r^\top r .
+\]
+Interval evaluation gives $d<3.775010$ and risk above 0.02954.
+Any reported center within 300 s identifies the closer hypothesis,
+since the acceptance windows are disjoint. Thus for at least one of
+these two synthetic inputs, any estimator has probability above
+2.954 percent of missing that tolerance or abstaining. This lower
+bound concerns total failure, not error conditional on reporting.
+It gives no coverage guarantee for real HST observations.
+
+\par\medskip
+{\small
+\topic{Mission acknowledgements.}
+The timings reported by Ducrot et al.\ draw on observations with the
+Spitzer Space Telescope, operated by the Jet Propulsion Laboratory,
+California Institute of Technology, under contract with NASA.
+The photometric checks and cadence study used data from the Mikulski
+Archive for Space Telescopes at the Space Telescope Science Institute
+(STScI), including NASA/ESA Hubble Space Telescope program 15304
+and NASA/ESA/CSA James Webb Space Telescope programs 1981, 6456
+and 9256. The Association of Universities for Research in Astronomy
+operates STScI under NASA contracts NAS5-26555 for Hubble and
+NAS5-03127 for Webb.\par}
+\end{document}

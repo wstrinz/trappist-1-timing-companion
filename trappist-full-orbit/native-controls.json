@@ -1,0 +1,18 @@
+{
+  "graph": "5bfb4c24cf0283387a0192c53968bd185eafa7d72190ecfed909cc4b385af68a",
+  "source": "6f7634a37a51bad7edb425b1913658c09a2cedf07d794ecf09f47e913cb2487d",
+  "kernel": "0f57a512e41de41c3ea31e304d39f5b06653de54bd84bd7b8392fb1f635f04e3",
+  "control": "2005d1dd6ab3848d3f2494951ea2a760c9d410c6dbc8b5e881c5553879584ae8",
+  "endpoint": "5941107629a3def56028942e457eaa88c44a1c8b885b6f030431327fa94121f6",
+  "fixture": "x'=m/sqrt(x), state and joint slope",
+  "regional_controls": [
+    [
+      0,
+      2
+    ],
+    [
+      71,
+      17
+    ]
+  ]
+}

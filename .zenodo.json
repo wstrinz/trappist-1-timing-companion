@@ -1,0 +1,27 @@
+{
+ "creators": [
+  {
+   "name": "Strinz, Will",
+   "orcid": "0009-0007-7682-8284"
+  }
+ ],
+ "description": "<p>Software companion to “Nine transit dates constrain a TRAPPIST-1 relative periodic orbit”. Includes a conditional replay of the nine-date exclusion, the historical finite-arc test, subset and minimax audits, and a diagnostic HST supplement. Ducrot et al. timing data must be reconstructed locally before the timing checks. The continuous native integration bounds remain input premises. Original software under MIT. Original text under CC BY 4.0. See NOTICE.md for data credits and exclusions.</p>",
+ "keywords": [
+  "celestial mechanics",
+  "transit timing variations",
+  "TRAPPIST-1",
+  "interval arithmetic",
+  "dynamical systems"
+ ],
+ "language": "eng",
+ "license": "mit",
+ "related_identifiers": [
+  {
+   "identifier": "https://doi.org/10.5281/zenodo.25130869",
+   "relation": "references"
+  }
+ ],
+ "title": "Verified timing bounds for a TRAPPIST-1 relative periodic orbit — replay companion",
+ "upload_type": "software",
+ "version": "1.0.0"
+}

@@ -1,0 +1,15 @@
+visit,scenario,bjd_tdb_minus_2450000,mask,n,ingress_count,ingress_hits,ingress_nearest,ingress_gap_s,egress_count,egress_hits,egress_nearest,egress_gap_s
+74,Garcia,9051.3365,P,33,0,,idhs04fqq,2244.227,2,idhs04g0q idhs04g1q,idhs04g1q,0.000
+74,Garcia,9051.3365,K,47,0,,idhs04flq,1422.375,2,idhs04g0q idhs04g1q,idhs04g1q,0.000
+74,Gressier,9051.3428,P,33,0,,idhs04fqq,1699.907,0,,idhs04g1q,366.470
+74,Gressier,9051.3428,K,47,0,,idhs04fpq,1525.895,0,,idhs04g1q,366.470
+74,joint,9051.357356715927,P,33,0,,idhs04fqq,442.207,0,,idhs04g1q,1624.171
+74,joint,9051.357356715927,K,47,0,,idhs04fpq,268.194,0,,idhs04g1q,1624.171
+74,pilot,9051.33912797168,P,33,0,,idhs04fqq,2017.170,0,,idhs04g1q,49.207
+74,pilot,9051.33912797168,K,47,0,,idhs04flq,1649.432,0,,idhs04g1q,49.207
+58,Garcia,8751.066,P,33,1,idhs02jwq,idhs02jwq,0.000,0,,idhs02kaq,1441.648
+58,Garcia,8751.066,K,47,2,idhs02jvq idhs02jwq,idhs02jvq,0.000,0,,idhs02k9q,1267.653
+58,Gressier,8751.06983,P,33,3,idhs02jwq idhs02jxq idhs02jyq,idhs02jxq,0.000,0,,idhs02kaq,1110.736
+58,Gressier,8751.06983,K,47,3,idhs02jwq idhs02jxq idhs02jyq,idhs02jxq,0.000,0,,idhs02k9q,936.741
+58,pilot,8751.070015760411,P,33,3,idhs02jwq idhs02jxq idhs02jyq,idhs02jxq,0.000,0,,idhs02kaq,1094.686
+58,pilot,8751.070015760411,K,47,3,idhs02jwq idhs02jxq idhs02jyq,idhs02jxq,0.000,0,,idhs02k9q,920.692

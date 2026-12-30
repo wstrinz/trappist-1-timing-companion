@@ -1,0 +1,135 @@
+{
+ "checks/chart_clock.py": "1b24a2fcba17d00fb6922b877c96927967fc0de2a00ebb78f098858e8b4833e0",
+ "checks/extraction.py": "c883983bcac25080aa035a7263a2ba0afe610ab1ae85cf7b4ad0f936e0977171",
+ "checks/free_scale.py": "5cce7044dc4eb751e22eb7b957f3b8e17255e3335121f5939874dba77b60ff90",
+ "checks/linear_clock.py": "0176fa889c0f75f1d47b4fd182a8260d9de87a9623016e67d3b0c18c36546e0b",
+ "checks/visit007.py": "272da20e794a604ee4b659974cc9563f51cbc99ad6f8e67738ce6f435a0a0842",
+ "inputs/legacy-jwst.json": "5a14833de7e92dff35372b8714c5e7328351630a1d15a33907fb29ead19e66a1",
+ "inputs/spitzer.json": "38c1bf9922a0437c2b3439035f9cdf06851b0d0818347cffd7a2b4f270fff71c",
+ "joint/back.txt": {
+  "G": 11,
+  "R": 995,
+  "hash": "eae12c970b2d6fe6f635ab1c6bec8e986ab6f67a67024a2c1e0eb7806f518bc3",
+  "header": "S4 40 20 -0.25 9600"
+ },
+ "joint/forward.txt": {
+  "G": 41,
+  "R": 4155,
+  "hash": "88763863f6149c25c619e7e1938cc2763ab6b3f6ce7321118219b31b5f56e255",
+  "header": "S4 40 20 0.25 40000"
+ },
+ "joint/refined-back.txt": {
+  "G": 21,
+  "R": 995,
+  "hash": "90d3a1e557aca6b9b4dc501e57a5d5a45fa2026fcfc5dc9e06a18712fecd380a",
+  "header": "S2 32 16 -0.125 19200",
+  "xy_bytes": 1075256,
+  "xy_hash": "a499c5c0be1ec5c9a8f9b0988d43e735e3e21a4f260e0efde1499ad55e63857a"
+ },
+ "joint/refined-forward.txt": {
+  "G": 81,
+  "R": 4155,
+  "hash": "1db4088cc3a12686dfb373dffd91ee660128a0c513a06fc75eced33a9c21bbe4",
+  "header": "S2 32 16 0.125 80000",
+  "xy_bytes": 4480056,
+  "xy_hash": "36ae0a593fc14516303be25cc54c70cf673f3d1367417c880dd0784c2ae194d7"
+ },
+ "joint/state.txt": "59808cb8a4a3694aa35d5e51f4f375f618b0e2cba9e1202079dd46b042fee3c6",
+ "results/global.json": "23258c98011886a99cf7faf440f74dc5720571a0140c394f1e515d6efc2326ab",
+ "results/identify-joint.json": "d2defd90e8d26bd6f236f89c924105e946c462fc9e08482b6430ca544ae7d0b7",
+ "results/surface.gz": "daa7a5176bc94ec4bed489a745c1de65b1585976e96d3d8e2c11503adc704d79",
+ "results/surface.log.gz": "e5c3c96e1050d956e503ff3f22b6d14ba3918ae92be20c17f33314ea939a6fd8",
+ "results/wide.json": "e1faeb7cb479ab10a12f3f71f1b197e77a281fbd8dca3cad2ecbda5d1ed09931",
+ "score.py": "77fcdb0a82ffe9c11182280c21891689abb49882b4c63f00e70a403354f073be",
+ "validation/bands.py": "998758a97793095cfc64924d23c762fb2291d149dd921e91656d15df1e978f78",
+ "validation/compact-v2-back.txt": {
+  "G": 21,
+  "R": 995,
+  "hash": "7233dd4331ac65b844f330ac6371aca52367a2347407ffe680bbf6bb25eaaf6e",
+  "header": "S2 32 16 -0.125 19200"
+ },
+ "validation/compact-v2-forward.txt": {
+  "G": 110,
+  "R": 5649,
+  "hash": "068fce272887543ed4945b1813d7cbf87905144f76762f10827548865617f357",
+  "header": "S2 32 16 0.125 108800"
+ },
+ "validation/jac-v2-back.txt": {
+  "G": 21,
+  "R": 995,
+  "hash": "cc88e1173d801ed39a360c8de383cca5dd20079fc0ff0882730adcdf0d661d2e",
+  "header": "S2 32 16 -0.125 19200"
+ },
+ "validation/jac-v2-forward.txt": {
+  "G": 110,
+  "R": 5649,
+  "hash": "5431eb6913bdc7170b38314069413be47ce880f06730ecb1265339dd645de315",
+  "header": "S2 32 16 0.125 108800"
+ },
+ "validation/ray-v2-back.txt": {
+  "G": 21,
+  "R": 995,
+  "hash": "d457239bc68ffe87314decca1af19996c54f769c2b3748e94ec55680322b2cb0",
+  "header": "S2 32 16 -0.125 19200"
+ },
+ "validation/ray-v2-forward.txt": {
+  "G": 110,
+  "R": 5649,
+  "hash": "dfe3cfa9768934b3f6391282ee95e411be16c15f933f6df726ab31e5b0491b91",
+  "header": "S2 32 16 0.125 108800"
+ },
+ "validation/solve.cpp": "b51de94e66b9335cd18b77dc2489acb563237531ed5ab8f49a70ecb1f2c81302",
+ "views/affine.py": "c120e8da171c975024aca11d6bdbdaa1ea75f29196347e5b567ed8a58ee638fa",
+ "views/compact-back.txt": {
+  "G": 0,
+  "R": 21,
+  "hash": "fd8bb8914aafefc0f5fc52a63d0e8b33b7e1d0d19aaad562fa03ac569c422e09",
+  "header": "C1 28 16 -0.125 19200",
+  "xy_bytes": 1075256,
+  "xy_hash": "cc14f39d1ff46b5a02fb75c0c2c0a270d0eb868181682ce37d9ba57d8948ebbc"
+ },
+ "views/compact-forward.txt": {
+  "G": 0,
+  "R": 110,
+  "hash": "f65a3711346bdfe7a474d8b91fc7d9a9ae01ecc2c6f4d7e03a46f1329ae9335e",
+  "header": "C1 28 16 0.125 108800",
+  "xy_bytes": 6092856,
+  "xy_hash": "f5370248641271502b16af79814b4cb4e4c51715d54fc8c38597eb61d18538a4"
+ },
+ "views/curve.py": "17ef29b129196e634d3e1b018cf1d9deb67ec7e452c3bd16972b7319bcefde6f",
+ "views/identify.py": "dfb6563c64e32ae9615fafd0aef4d80cb38e9ebf9410006d5d6ced0208d4b39f",
+ "views/jac-back.txt": {
+  "G": 0,
+  "R": 21,
+  "hash": "b8a51bae461b599f7433414e7a33334bb059d55185b15ee5c690abb88a835466",
+  "header": "C1 28 16 -0.125 19200",
+  "xy_bytes": 1075256,
+  "xy_hash": "25a086989afc0c73afbca972f0c0cee970af995d82c9c2993d05a18a4b47c1aa"
+ },
+ "views/jac-forward.txt": {
+  "G": 0,
+  "R": 110,
+  "hash": "da23301b2d4d0ca33b19655a9d84291948fe2df4acc05e1d44d10137aeebe7b9",
+  "header": "C1 28 16 0.125 108800",
+  "xy_bytes": 6092856,
+  "xy_hash": "f9bdae5fa32c32e4c8649cc120ff0b6900f43e89601fb05f70b23fcb64cf9f43"
+ },
+ "views/oscillator.py": "6aac70f70a65bef88b2510c27171aaf5fd34cb4a09f86933e67a14a4c55daac5",
+ "views/polytope.py": "7422789488fab0fb364a03e4408f962b8ad5566db33a466d3f5059249c35b7f7",
+ "views/ray-back.txt": {
+  "G": 0,
+  "R": 21,
+  "hash": "61ea485c7ecfa11e4a44d6434b0ce13f8142bd6a1ab65862f825eb1754fd4572",
+  "header": "C1 28 16 -0.125 19200",
+  "xy_bytes": 1075256,
+  "xy_hash": "baf390da071e27fd16c7dd0950c6bf8c05198ec5487bdafa226f0f8564a52ec7"
+ },
+ "views/ray-forward.txt": {
+  "G": 0,
+  "R": 110,
+  "hash": "5456a4401bb26d94999b6cbed6c4df24d7512c7ebb8645c2d7199d59ff796941",
+  "header": "C1 28 16 0.125 108800",
+  "xy_bytes": 6092856,
+  "xy_hash": "6babbe5986134d34d26cbadc66e7d464a18a2c41145a54b9a364ed3b28c800ee"
+ }
+}
